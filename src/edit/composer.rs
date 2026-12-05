@@ -1314,6 +1314,18 @@ impl Composer {
                 }
                 true
             }
+            // A card reads as one input: a click on its padding or beside the
+            // buttons focuses the text instead of doing nothing.
+            Event::Push if self.d.card.get() => {
+                let inside_child = (0..self.inner.children())
+                    .filter_map(|i| self.inner.child(i))
+                    .any(|c| c.visible() && app::event_inside_widget(&c));
+                if inside_child {
+                    return false;
+                }
+                let _ = self.area.clone().take_focus();
+                true
+            }
             Event::Paste if self.d.dnd.replace(false) => {
                 let text = app::event_text();
                 if !self.pasted(&text, true) {
