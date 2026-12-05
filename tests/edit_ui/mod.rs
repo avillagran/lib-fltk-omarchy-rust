@@ -359,7 +359,10 @@ pub fn checks(run: &mut dyn FnMut(&str, Check)) {
             let _ = card.send_button().take_focus();
             check(!focus::is_focused(&*card.area()), "focus moved off the input")?;
             focus::click_at(&*win, card.x() + 6, card.y() + card.h() - 6);
-            check(focus::is_focused(&*card.area()), "a click on the card padding focuses the input")?;
+            check(
+                focus::is_focused(&*card.area()),
+                "a click on the card padding focuses the input",
+            )?;
             delete(win);
             Ok(())
         },
